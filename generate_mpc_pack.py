@@ -10,26 +10,37 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
-# Colors from actionMaterialColors.csv: Color -> Action -> Material
-# Border color is the action/material color; panel bg is a lighter tint.
-TYPE_COLORS = {
-    "Wood":     ("#2E7D32", "#E8F5E9"),   # Forest Green  — Craftsman
-    "Brick":    ("#B71C1C", "#FFEBEE"),   # Brick Red     — Legionary
-    "Concrete": ("#757575", "#F5F5F5"),   # Grey          — Architect
-    "Stone":    ("#1565C0", "#E3F2FD"),   # Blue          — Merchant
-    "Marble":   ("#1A0033", "#EDE7F6"),   # Dark Purple   — Patron
-    "Rubble":   ("#F9A825", "#FFFDE7"),   # Yellow        — Laborer
-}
+DEFAULT_BORDER = "#546E7A"
 
-# Material -> Action role mapping (from actionMaterialColors.csv)
-TYPE_ACTIONS = {
-    "Wood":     "Craftsman",
-    "Brick":    "Legionary",
-    "Concrete": "Architect",
-    "Stone":    "Merchant",
-    "Marble":   "Patron",
-    "Rubble":   "Laborer",
-}
+
+def _load_action_colors(xlsx_path: str = "actionMaterialColors.xlsx"):
+    """Load TYPE_COLORS and TYPE_ACTIONS from the Excel file."""
+    colors = {}
+    actions = {}
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
+        ws = wb.active
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            return colors, actions
+        headers = [str(h or "").strip() for h in rows[0]]
+        for row in rows[1:]:
+            data = dict(zip(headers, row))
+            material = str(data.get("Material") or "").strip()
+            action = str(data.get("Action") or "").strip()
+            hex_color = str(data.get("Hex") or "").strip()
+            if not material:
+                continue
+            colors[material] = hex_color or DEFAULT_BORDER
+            actions[material] = action
+        wb.close()
+    except FileNotFoundError:
+        pass
+    return colors, actions
+
+
+TYPE_COLORS, TYPE_ACTIONS = _load_action_colors()
 
 
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -63,26 +74,28 @@ def safe_name(value: str) -> str:
 
 
 def wrapped_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_width: int):
-    words = text.split()
-    if not words:
-        return []
-    lines = []
-    current = words[0]
-    for word in words[1:]:
-        trial = f"{current} {word}"
-        trial_width = draw.textbbox((0, 0), trial, font=font)[2]
-        if trial_width <= max_width:
-            current = trial
-        else:
-            lines.append(current)
-            current = word
-    lines.append(current)
-    return lines
+    all_lines = []
+    # Respect explicit newlines in the text, then wrap each paragraph
+    for paragraph in text.split("\n"):
+        words = paragraph.split()
+        if not words:
+            continue
+        current = words[0]
+        for word in words[1:]:
+            trial = f"{current} {word}"
+            trial_width = draw.textbbox((0, 0), trial, font=font)[2]
+            if trial_width <= max_width:
+                current = trial
+            else:
+                all_lines.append(current)
+                current = word
+        all_lines.append(current)
+    return all_lines
 
 
 def render_card(row: dict, width: int, height: int, art_dir: str | None = None) -> Image.Image:
     card_type = (row.get("Type") or "").strip()
-    border_color, panel_bg = TYPE_COLORS.get(card_type, ("#546E7A", "#ECEFF1"))
+    border_color = TYPE_COLORS.get(card_type, DEFAULT_BORDER)
 
     image = Image.new("RGB", (width, height), color="#FDFDFB")
     draw = ImageDraw.Draw(image)
@@ -91,8 +104,8 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
     x0, y0 = margin, margin
     x1, y1 = width - margin, height - margin
 
-    # Main card panel
-    draw.rounded_rectangle((x0, y0, x1, y1), radius=24, fill=panel_bg, outline=border_color, width=8)
+    # Main card panel — off-white background for consistent readability
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=24, fill="#FDFDFB", outline=border_color, width=8)
 
     # --- Zone 1: Title bar ---
     title_h = int(height * 0.08)
@@ -101,17 +114,31 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
         radius=18, fill=border_color,
     )
 
-    title_font = load_font(int(height * 0.038), bold=True)
-    meta_font = load_font(int(height * 0.024), bold=False)
-    body_font = load_font(int(height * 0.036), bold=False)
+    title_font = load_font(int(height * 0.0475), bold=True)  # 25% larger than original
+    meta_font = load_font(int(height * 0.0475), bold=True)  # same size as title
+    body_font = load_font(int(height * 0.045), bold=False)   # 25% larger than original
+    stat_font = load_font(int(height * 0.063), bold=False)  # 75% larger for stat bonus cards
 
     name = (row.get("Name") or "").strip()
-    cost = (row.get("Cost") or "").strip()
+    cost = int((row.get("Cost") or "0").strip())
     power = (row.get("Power") or "").strip()
     action = TYPE_ACTIONS.get(card_type, "")
 
-    draw.text((x0 + 20, y0 + 16), name, font=title_font, fill="#FFFFFF")
-    draw.text((x1 - 20, y0 + 16), f"Cost {cost}", font=title_font, fill="#FFFFFF", anchor="ra")
+    # Title text (left-aligned)
+    title_y = y0 + (title_h - int(height * 0.0475)) // 2
+    draw.text((x0 + 20, title_y), name, font=title_font, fill="#FFFFFF")
+
+    # Cost circles (right-aligned, white filled circles)
+    # Padding matches title text: 20px from title bar inner edge (x1 - 8)
+    circle_r = int(height * 0.018)
+    circle_spacing = int(circle_r * 2.6)
+    circle_y = y0 + title_h // 2
+    for i in range(cost):
+        cx = (x1 - 8 - 20) - circle_r - i * circle_spacing
+        draw.ellipse(
+            (cx - circle_r, circle_y - circle_r, cx + circle_r, circle_y + circle_r),
+            fill="#FFFFFF", outline="#00000066", width=2,
+        )
 
     # --- Zone 2: Art window (4:3 aspect ratio, fitted to card width) ---
     art_top = y0 + title_h + 6
@@ -164,40 +191,58 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
             name, font=placeholder_font, fill="#FFFFFF88", anchor="mm",
         )
 
-    # --- Zone 3: Type line ---
+    # --- Zone 3: Type line (same font size as title) ---
     type_y = art_bottom + 6
-    type_h = int(height * 0.035)
+    type_h = int(height * 0.07)
     draw.rounded_rectangle(
         (x0 + 12, type_y, x1 - 12, type_y + type_h),
-        radius=8, fill=border_color,
+        radius=10, fill=border_color,
     )
     type_label = f"{card_type}  |  {action}" if action else card_type
-    draw.text((x0 + 24, type_y + 4), type_label, font=meta_font, fill="#FFFFFF")
+    type_text_y = type_y + (type_h - int(height * 0.0475)) // 2
+    draw.text((x0 + 24, type_text_y), type_label, font=meta_font, fill="#FFFFFF")
 
     # --- Zone 4: Text box ---
     body_x = x0 + 24
     body_y = type_y + type_h + 12
     body_width = (x1 - x0) - 48
-    line_height = int(height * 0.034)
-
-    # Auto-size: if text is long, try smaller font
+    line_height = int(height * 0.048)
     text_area_bottom = y1 - 20
     available_height = text_area_bottom - body_y
-    current_body_font = body_font
-    current_line_height = line_height
+
+    # Stat bonus cards (text starts with "+") get 75% larger font
+    is_stat_bonus = power.startswith("+")
+    if is_stat_bonus:
+        current_body_font = stat_font
+        current_line_height = int(height * 0.068)
+    else:
+        current_body_font = body_font
+        current_line_height = line_height
 
     lines = wrapped_lines(draw, power, current_body_font, body_width)
     total_text_height = len(lines) * current_line_height
 
     # Shrink font if text overflows
     if total_text_height > available_height:
-        smaller_size = int(height * 0.030)
+        smaller_size = int(height * 0.038)
         current_body_font = load_font(smaller_size, bold=False)
-        current_line_height = int(height * 0.035)
+        current_line_height = int(height * 0.042)
         lines = wrapped_lines(draw, power, current_body_font, body_width)
+        total_text_height = len(lines) * current_line_height
+
+    # Vertically and horizontally center short-text cards
+    CENTER_CARDS = {"Cross", "Statue", "Shrine", "Villa", "Colosseum", "Temple", "Garden"}
+    if name in CENTER_CARDS and total_text_height < available_height:
+        body_y += (available_height - total_text_height) // 2
 
     for line in lines:
-        draw.text((body_x, body_y), line, font=current_body_font, fill="#222222")
+        if name in CENTER_CARDS:
+            # Horizontally center
+            line_w = draw.textbbox((0, 0), line, font=current_body_font)[2]
+            line_x = body_x + (body_width - line_w) // 2
+            draw.text((line_x, body_y), line, font=current_body_font, fill="#222222")
+        else:
+            draw.text((body_x, body_y), line, font=current_body_font, fill="#222222")
         body_y += current_line_height
 
     return image

@@ -11,8 +11,8 @@ Archway,Yes,1,Wood,Your incomplete Marble buildings still provide their function
 Bazaar,Yes,1,Wood,"As a Merchant action, you may move a material from the Pool to your Vault.",,revised_cards.pdf
 Sanctuary,Yes,3,Stone,"Upon completion, you may steal a client from any player.",,revised_cards.pdf
 Library,Yes,3,Stone,"After you Think, you may draw a card from the Deck.",,revised_cards.pdf
-Villa,Yes,3,Stone,+3 influence,,revised_cards.pdf
-Sewer,Yes,3,Stone,"You may put any susbet of the cards you use to lead or follow into your Stockpile when the turn is over, instead of the Pool (excluding Jacks).",Maybe too strong,revised_cards.pdf
+Villa,Yes,3,Stone,+3 Influence,,revised_cards.pdf
+Sewer,Yes,3,Stone,"You may put any subset of the cards you use to lead or follow into your Stockpile when the turn is over, instead of the Pool (excluding Jacks).",Maybe too strong,revised_cards.pdf
 Cross,Yes,1,Wood,+1 Refresh Hand Size,,og_cards.pdf
 Statue,Yes,1,Wood,+3 VP,,og_cards.pdf
 Garden,Yes,3,Stone,Your Clientele Capacity is doubled.,"Maybe a bit weak, could buff to 3x (e.g. compare to Villa)",revised_cards.pdf
@@ -33,8 +33,8 @@ Vomitorium,Yes,2,Concrete,"Before you Think, you may discard your entire Hand to
 Tower,Yes,2,Concrete,You may use Rubble in any structure. You may start structures on out of town sites at no extra cost.,Possibly too strong with old wincon,og_cards.pdf
 Amphitheatre,Yes,2,Concrete,"Upon completion, you may perform a Craftsman action once per influence you have.",,og_cards.pdf
 Stairway,Yes,3,Marble,"As a Craftsman or Laborer action, you may continue another player’s completed structure from another player. This makes that structure’s function available to all players.",,revised_cards.pdf
-Ludus Magnus,Yes,3,Marble,Every 2 Merchant clients in your Clientele also count as 1 client of every role.,"Maybe too weak. Could add another one, maybe Architect idk. Or maye 2 cost",revised_cards.pdf
-Basilica,Yes,3,Marble,"On any turn in which you perform a Merchant action (even if you didn’t do anything with it), you may put a material from your Hand into your Valult.",Maybe a little strong,revised_cards.pdf
+Ludus Magnus,Yes,3,Marble,Every 2 Merchant clients in your Clientele also count as 1 client of every role.,"Maybe too weak. Could add another one, maybe Architect idk. Or maybe 2 cost",revised_cards.pdf
+Basilica,Yes,3,Marble,"On any turn in which you perform a Merchant action (even if you didn’t do anything with it), you may put a material from your Hand into your Vault.",Maybe a little strong,revised_cards.pdf
 Wall,Yes,2,Concrete,"Blocks 1st, 3rd, 5th… Legionary actions from each player. 1 VP for every 3 materials in Stockpile (rounded down).",,revised_cards.pdf
 Bridge,Yes,2,Concrete,"During a Legionary action, you may instead take materials from opponents’ Stockpiles (must be the same choice for both). Ignore Palisades.",Maybe weak,revised_cards.pdf
 Palace,Yes,3,Marble,"You may lead or follow with multiple cards of the same role, and take an extra action for each additional card.",,og_cards.pdf

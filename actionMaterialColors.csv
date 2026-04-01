@@ -1,7 +1,7 @@
-Color,Action,Material
-Yellow,Laborer,Rubble
-Brick Red,Legionary,Brick
-Blue,Merchant,Stone
-Grey,Architect,Concrete
-Dark Purple Black,Patron,Marble
-Forrest Green,Craftsman,Wood
+Color,Hex,Action,Material
+Yellow,#F9A825,Laborer,Rubble
+Brick Red,#B71C1C,Legionary,Brick
+Blue,#1565C0,Merchant,Stone
+Grey,#757575,Architect,Concrete
+Dark Purple Black,#1A0033,Patron,Marble
+Forrest Green,#2E7D32,Craftsman,Wood

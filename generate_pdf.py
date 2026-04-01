@@ -22,7 +22,7 @@ PAGE_SIZES = {
     "a4": (8.267, 11.692),  # 210mm x 297mm
 }
 
-CROP_MARK_LEN = 0.1  # inches
+CROP_MARK_LEN = 0.2  # inches (doubled from 0.1)
 
 
 def safe_name(value: str) -> str:
@@ -35,7 +35,7 @@ def safe_name(value: str) -> str:
 def draw_crop_marks(pdf, x, y, w, h):
     """Draw crop marks at the four corners of a card."""
     pdf.set_draw_color(128, 128, 128)
-    pdf.set_line_width(0.01)
+    pdf.set_line_width(0.02)
     m = CROP_MARK_LEN
     corners = [
         (x, y, -m, 0, 0, -m),          # top-left
@@ -71,6 +71,13 @@ def main():
         rows = [r for r in csv.DictReader(f) if (r.get("Name") or "").strip()]
 
     active_rows = [r for r in rows if (r.get("Active?") or "").strip().lower() == "yes"]
+
+    # Sort by material type, then by cost
+    TYPE_ORDER = {"Wood": 0, "Rubble": 1, "Brick": 2, "Concrete": 3, "Stone": 4, "Marble": 5}
+    active_rows.sort(key=lambda r: (
+        TYPE_ORDER.get((r.get("Type") or "").strip(), 99),
+        int((r.get("Cost") or "0").strip()),
+    ))
 
     # Build ordered list of image paths
     card_images = []
