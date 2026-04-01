@@ -10,13 +10,25 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
+# Colors from actionMaterialColors.csv: Color -> Action -> Material
+# Border color is the action/material color; panel bg is a lighter tint.
 TYPE_COLORS = {
-    "Wood": ("#8D6E63", "#EFEBE9"),
-    "Brick": ("#B85C38", "#FBE9E7"),
-    "Concrete": ("#607D8B", "#ECEFF1"),
-    "Stone": ("#757575", "#F5F5F5"),
-    "Marble": ("#455A64", "#ECEFF1"),
-    "Rubble": ("#546E7A", "#ECEFF1"),
+    "Wood":     ("#2E7D32", "#E8F5E9"),   # Forest Green  — Craftsman
+    "Brick":    ("#B71C1C", "#FFEBEE"),   # Brick Red     — Legionary
+    "Concrete": ("#757575", "#F5F5F5"),   # Grey          — Architect
+    "Stone":    ("#1565C0", "#E3F2FD"),   # Blue          — Merchant
+    "Marble":   ("#1A0033", "#EDE7F6"),   # Dark Purple   — Patron
+    "Rubble":   ("#F9A825", "#FFFDE7"),   # Yellow        — Laborer
+}
+
+# Material -> Action role mapping (from actionMaterialColors.csv)
+TYPE_ACTIONS = {
+    "Wood":     "Craftsman",
+    "Brick":    "Legionary",
+    "Concrete": "Architect",
+    "Stone":    "Merchant",
+    "Marble":   "Patron",
+    "Rubble":   "Laborer",
 }
 
 
@@ -91,25 +103,23 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
 
     title_font = load_font(int(height * 0.038), bold=True)
     meta_font = load_font(int(height * 0.024), bold=False)
-    body_font = load_font(int(height * 0.028), bold=False)
-    note_font = load_font(int(height * 0.022), bold=False)
+    body_font = load_font(int(height * 0.036), bold=False)
 
     name = (row.get("Name") or "").strip()
     cost = (row.get("Cost") or "").strip()
     power = (row.get("Power") or "").strip()
-    notes = (row.get("Notes") or "").strip()
+    action = TYPE_ACTIONS.get(card_type, "")
 
     draw.text((x0 + 20, y0 + 16), name, font=title_font, fill="#FFFFFF")
     draw.text((x1 - 20, y0 + 16), f"Cost {cost}", font=title_font, fill="#FFFFFF", anchor="ra")
 
-    # --- Zone 2: Art window ---
+    # --- Zone 2: Art window (4:3 aspect ratio, fitted to card width) ---
     art_top = y0 + title_h + 6
-    art_h = int(height * 0.38)
-    art_bottom = art_top + art_h
     art_left = x0 + 12
     art_right = x1 - 12
     art_width = art_right - art_left
-    art_height = art_bottom - art_top
+    art_height = int(art_width * 3 / 4)  # 4:3 ratio
+    art_bottom = art_top + art_height
 
     # Draw art border
     draw.rectangle((art_left - 2, art_top - 2, art_right + 2, art_bottom + 2), outline=border_color, width=3)
@@ -161,7 +171,8 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
         (x0 + 12, type_y, x1 - 12, type_y + type_h),
         radius=8, fill=border_color,
     )
-    draw.text((x0 + 24, type_y + 4), card_type, font=meta_font, fill="#FFFFFF")
+    type_label = f"{card_type}  |  {action}" if action else card_type
+    draw.text((x0 + 24, type_y + 4), type_label, font=meta_font, fill="#FFFFFF")
 
     # --- Zone 4: Text box ---
     body_x = x0 + 24
@@ -169,7 +180,7 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
     body_width = (x1 - x0) - 48
     line_height = int(height * 0.034)
 
-    # Auto-size: if text is long, try smaller fonts
+    # Auto-size: if text is long, try smaller font
     text_area_bottom = y1 - 20
     available_height = text_area_bottom - body_y
     current_body_font = body_font
@@ -177,28 +188,17 @@ def render_card(row: dict, width: int, height: int, art_dir: str | None = None) 
 
     lines = wrapped_lines(draw, power, current_body_font, body_width)
     total_text_height = len(lines) * current_line_height
-    if notes:
-        note_lines = wrapped_lines(draw, notes, note_font, body_width)
-        total_text_height += int(height * 0.02) + int(height * 0.028) + len(note_lines) * int(height * 0.028)
 
     # Shrink font if text overflows
     if total_text_height > available_height:
-        smaller_size = int(height * 0.024)
+        smaller_size = int(height * 0.030)
         current_body_font = load_font(smaller_size, bold=False)
-        current_line_height = int(height * 0.029)
+        current_line_height = int(height * 0.035)
         lines = wrapped_lines(draw, power, current_body_font, body_width)
 
     for line in lines:
         draw.text((body_x, body_y), line, font=current_body_font, fill="#222222")
         body_y += current_line_height
-
-    if notes:
-        body_y += int(height * 0.015)
-        draw.text((body_x, body_y), "Notes", font=note_font, fill="#444444")
-        body_y += int(height * 0.028)
-        for line in wrapped_lines(draw, notes, note_font, body_width):
-            draw.text((body_x, body_y), line, font=note_font, fill="#333333")
-            body_y += int(height * 0.028)
 
     return image
 
@@ -208,8 +208,8 @@ def main():
     parser.add_argument("--csv", default="cards.csv", help="Input CSV file.")
     parser.add_argument("--out", default="mpc_pack/fronts", help="Output directory for card fronts.")
     parser.add_argument("--copies", type=int, default=4, help="Copies per row.")
-    parser.add_argument("--width", type=int, default=822, help="Image width in pixels.")
-    parser.add_argument("--height", type=int, default=1122, help="Image height in pixels.")
+    parser.add_argument("--width", type=int, default=750, help="Image width in pixels (750 = 2.5in @ 300 DPI).")
+    parser.add_argument("--height", type=int, default=1050, help="Image height in pixels (1050 = 3.5in @ 300 DPI).")
     parser.add_argument("--zip", default="mpc_pack/fronts.zip", help="Zip output path.")
     parser.add_argument("--art-dir", default="art", help="Directory containing flavor art images.")
     parser.add_argument("--no-art", action="store_true", help="Disable art (text-only cards).")
