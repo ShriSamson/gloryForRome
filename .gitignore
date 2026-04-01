@@ -1,4 +1,19 @@
+# Secrets
 .env
+
+# macOS
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated outputs
 mpc_pack/
 art/
+test_output/
+test_review/
+glory_to_rome.pdf
+
+# Editor lock files
+.~lock.*

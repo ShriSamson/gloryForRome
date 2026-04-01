@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import csv
-import os
 import re
-import textwrap
 import zipfile
 from pathlib import Path
 
@@ -94,17 +92,6 @@ def wrapped_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFon
                 current = word
         all_lines.append(current)
     return all_lines
-
-
-def draw_outlined_text(draw, xy, text, font, fill, outline_fill, outline_width=2, **kwargs):
-    """Draw text with a colored outline/stroke for contrast."""
-    x, y = xy
-    for dx in range(-outline_width, outline_width + 1):
-        for dy in range(-outline_width, outline_width + 1):
-            if dx == 0 and dy == 0:
-                continue
-            draw.text((x + dx, y + dy), text, font=font, fill=outline_fill, **kwargs)
-    draw.text((x, y), text, font=font, fill=fill, **kwargs)
 
 
 def render_card(row: dict, width: int, height: int, art_dir: str | None = None) -> Image.Image:
