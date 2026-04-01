@@ -1,0 +1,52 @@
+Name,Active?,Cost,Type,Power,Notes,PDF file
+Crane,Yes,1,Wood,"As an Architect action, you may start two buildings from your hand.",,revised_cards.pdf
+Dock,Yes,1,Wood,"Whenever you take a Laborer action, you may put a single card into your Stockpile from your Hand, instead of 2 from the Pool.",,revised_cards.pdf
+Palisade,Yes,1,Wood,"Blocks 1st, 3rd, 5th, … Legionary actions for each player",,revised_cards.pdf
+Market,Yes,1,Wood,"Upon completion, you may take 1 material of each type from the Generic Supply, if available.",,revised_cards.pdf
+Barracks,Yes,1,Rubble,"When demanding a type of material with a Legionary action, you obtain all available materials of that type, not just one.",,og_cards.pdf
+Quarry,Yes,1,Rubble,"After finishing a structure, you may take an additional Craftsman action.",,og_cards.pdf
+Junkyard,Yes,1,Rubble,"Upon completion, you may put your entire Hand into your stockpile, then Think.",,og_cards.pdf
+Vat,Yes,1,Rubble,Concrete building require only one material for you to complete them.,Maybe too weak,og_cards.pdf
+Archway,Yes,1,Wood,Your incomplete Marble buildings still provide their function (maximum one at a time).,Maybe slightly strong,revised_cards.pdf
+Bazaar,Yes,1,Wood,"As a Merchant action, you may move a material from the Pool to your Vault.",,revised_cards.pdf
+Sanctuary,Yes,3,Stone,"Upon completion, you may steal a client from any player.",,revised_cards.pdf
+Library,Yes,3,Stone,"After you Think, you may draw a card from the Deck.",,revised_cards.pdf
+Villa,Yes,3,Stone,+3 influence,,revised_cards.pdf
+Sewer,Yes,3,Stone,"You may put any susbet of the cards you use to lead or follow into your Stockpile when the turn is over, instead of the Pool (excluding Jacks).",Maybe too strong,revised_cards.pdf
+Cross,Yes,1,Wood,+1 Refresh Hand Size,,og_cards.pdf
+Statue,Yes,1,Wood,+3 VP,,og_cards.pdf
+Garden,Yes,3,Stone,Your Clientele Capacity is doubled.,"Maybe a bit weak, could buff to 3x (e.g. compare to Villa)",revised_cards.pdf
+Keep,Yes,3,Stone,"Upon completion, you are the leader for the next 3 turns.",,revised_cards.pdf
+Insula,Yes,1,Rubble,"+1 Clientele Capacity
++1 Vault Capacity",,revised_cards.pdf
+Road,Yes,1,Rubble,You may use any material to build Brick buildings with a Craftsman action.,,revised_cards.pdf
+Encampment,Yes,1,Rubble,"You may have a single duplicate site of a single type open at a time. For example, you may have 2 separate Brick structures started but not yet completed. ",Maybe weak,revised_cards.pdf
+Scriptorium,Yes,1,Rubble,"When performing a Craftsman or Laborer action, you may draw materials from the Pool as though they came from your Hand or Stockpile.",Maybe too strong. Could make 2 cost or limit to only craftsman or laborer,revised_cards.pdf
+Foundry,Yes,2,Brick,"Upon completion, you may put the entire Pool and/ or your entire Hand into your Stockpile.",,og_cards.pdf
+School,Yes,2,Brick,"Upon completion, you may Think once per influence you have.",,og_cards.pdf
+Shrine,Yes,2,Brick,+2 Refresh Hand Size,,og_cards.pdf
+Tribunal,No,1,Rubble,"When you take a Patron action, you replace an existing client. (The old client enters the Pool at the same time as you take the new client).","Removed due to infinite combos, and being too weak if infinite combos removed",revised_cards.pdf
+Bandit,No,1,Rubble,"Upon completion, you may steal random cards (excluding Jacks) evenly from each opponents’ hands into your own, up to your refresh hand size + 1 (if there is a remainder, you choose which players to steal one extra from).",,revised_cards.pdf
+Latrine,Yes,3,Marble,"Before you Think, you may discard one card from your hand to the Pool.",Maybe too weak. Could change it to be up to 2,revised_cards.pdf
+Fountain,Yes,3,Marble,"As a Craftsman action, you may flip a card from the Deck, and then either use it to continue a structure, or put it in your Hand.",Maybe too weak,revised_cards.pdf
+Vomitorium,Yes,2,Concrete,"Before you Think, you may discard your entire Hand to the Pool, optionally keeping any subset of your Jacks.","Maybe still too weak, but just buffed.",og_cards.pdf
+Tower,Yes,2,Concrete,You may use Rubble in any structure. You may start structures on out of town sites at no extra cost.,Possibly too strong with old wincon,og_cards.pdf
+Amphitheatre,Yes,2,Concrete,"Upon completion, you may perform a Craftsman action once per influence you have.",,og_cards.pdf
+Stairway,Yes,3,Marble,"As a Craftsman or Laborer action, you may continue another player’s completed structure from another player. This makes that structure’s function available to all players.",,revised_cards.pdf
+Ludus Magnus,Yes,3,Marble,Every 2 Merchant clients in your Clientele also count as 1 client of every role.,"Maybe too weak. Could add another one, maybe Architect idk. Or maye 2 cost",revised_cards.pdf
+Basilica,Yes,3,Marble,"On any turn in which you perform a Merchant action (even if you didn’t do anything with it), you may put a material from your Hand into your Valult.",Maybe a little strong,revised_cards.pdf
+Wall,Yes,2,Concrete,"Blocks 1st, 3rd, 5th… Legionary actions from each player. 1 VP for every 3 materials in Stockpile (rounded down).",,revised_cards.pdf
+Bridge,Yes,2,Concrete,"During a Legionary action, you may instead take materials from opponents’ Stockpiles (must be the same choice for both). Ignore Palisades.",Maybe weak,revised_cards.pdf
+Palace,Yes,3,Marble,"You may lead or follow with multiple cards of the same role, and take an extra action for each additional card.",,og_cards.pdf
+Temple,Yes,3,Marble,+3 Refresh Hand Size,,og_cards.pdf
+Senate,Yes,3,Marble,"When refreshing your hand, you may draw freely from the Jacks and the Generic Supply.",Maybe a little weak,og_cards.pdf
+Circus,Yes,2,Concrete,You may play two cards of the same color to lead or follow any role.,,revised_cards.pdf
+Aqueduct,Yes,2,Concrete,"Upon completion, you may perform a Patron action once per influence you have.",,revised_cards.pdf
+Stage,Yes,2,Brick,"After taking a Patron action, you may think. (You may do this even if you didn’t do anything with your Patron action).",,revised_cards.pdf
+Bar,Yes,2,Concrete,"After you take a Patron action, you may reveal the top card of the deck. Then, put it into your Clientele or the Pool",,revised_cards.pdf
+Bath,Yes,2,Brick,"After you perform a Patron action, the client you hired may perform its action once, unless it is a Patron client.",,revised_cards.pdf
+Atrium,Yes,2,Brick,"When you perform a Merchant action, you may instead put one material face down from your Deck into your Vault (you may not look at it).",,revised_cards.pdf
+Colosseum,Yes,3,Stone,+1 VP for every card in your hand,,og_cards.pdf
+Prison,Yes,3,Stone,"Upon completion, move any number of your clients into you Vault. (You are still constrained by your Vault capacity.)",,og_cards.pdf
+Academy,Yes,2,Brick,"After any turn in which you performed at least one Craftsman action, you may think (you must actually use the Craftsman action to place a material).",,revised_cards.pdf
+Circus Maximus,Yes,2,Brick,"You may take an additional client of the same type from the Generic Supply for each current client, as well as one additional when you gain a client in the future.",,revised_cards.pdf
