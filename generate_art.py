@@ -35,7 +35,7 @@ STYLE_PREFIX = (
 PROMPT_MAP = {
     "Academy": "A Roman philosophical academy garden with marble benches, scholars in debate under old olive trees, scrolls and geometric instruments",
     "Amphitheatre": "A Roman amphitheatre filled with spectators, the arena floor with gladiators saluting, awnings stretched overhead, imperial box visible",
-    "Aqueduct": "A towering Roman aqueduct with three tiers of arches spanning a valley, water channel visible on top, a rural landscape below",
+    "Aqueduct": "A towering Roman concrete aqueduct with three tiers of arches spanning a valley, water channel visible on top, a rural landscape below. It should be utilitarian in aesthetic.",
     "Archway": "A grand Roman stone archway with ornate Corinthian columns and carved reliefs, framing a view of a sunlit Roman street beyond",
     "Atrium": "A wealthy Roman villa's atrium with an impluvium pool reflecting the sky through the compluvium opening, frescoed walls, a household shrine",
     "Bar": "A Roman tavern with a marble counter set with terracotta pots of food, patrons drinking wine, painted walls, oil lamps",
@@ -51,14 +51,14 @@ PROMPT_MAP = {
     "Cross": "A Roman crossroads marker with a stone shrine to Mercury, two roads diverging through rolling Italian countryside, cypress trees lining the paths",
     "Dock": "A Roman harbor with wooden docks stretching into turquoise Mediterranean waters, merchant galleys moored alongside, amphorae and crates stacked on the pier",
     "Encampment": "A Roman military encampment with orderly rows of leather tents, a wooden palisade perimeter, the eagle standard visible at the commander's tent. There should be no fancy art.",
-    "Foundry": "A Roman bronze foundry with a blazing furnace, workers pouring molten metal into clay molds, sparks flying, weapons and tools lining the walls",
-    "Fountain": "A monumental Roman fountain with water cascading from marble tiers, carved nymphs and dolphins, citizens filling clay vessels, a temple portico behind",
-    "Garden": "An elaborate Roman garden with trimmed hedges, a central fountain with marble dolphins, rose trellises, peacocks, a villa colonnade in the background",
+    "Foundry": "A Roman bronze foundry with a blazing furnace, workers pouring molten metal into clay molds, sparks flying, weapons and tools lining the walls. It should look utilitarian and have blacked brick walls",
+    "Fountain": "A monumental Roman fountain with water cascading from marble tiers, carved nymphs and dolphins, citizens filling clay vessels it should be centered in the image",
+    "Garden": "An elaborate Roman rose garden with trimmed hedges, rose trellises, peacocks",
     "Insula": "A tall Roman apartment building of five stories with balconies, laundry hanging from windows, a busy narrow street below",
     "Junkyard": "A Roman scrapyard at the edge of the city with piles of broken pottery, discarded building materials, and old timber, workers sorting salvageable materials",
     "Keep": "A fortified Roman stronghold on a rocky promontory, thick walls with battlements, an iron-studded gate, the imperial eagle banner flying",
     "Latrine": "An ornate Roman public latrine with a long marble bench, running water channel below, decorative mosaic floor, surprisingly elegant architecture. There should be no fancy art.",
-    "Library": "The interior of a grand Roman library with floor-to-ceiling shelving of scrolls, reading tables, natural light from high windows, a scholar reading",
+    "Library": "The interior of a grand personal Roman library with floor-to-ceiling shelving of scrolls, reading tables, natural light from high windows, a scholar reading. Shelving should line the background.",
     "Ludus Magnus": "The Ludus Magnus gladiator training school with an oval practice arena, gladiators sparring with wooden swords, barracks surrounding the arena",
     "Market": "A crowded Roman marketplace under canvas awnings, merchants displaying goods on stone counters, baskets of grain and amphorae of wine, the Forum visible behind",
     "Palace": "An imperial Roman palace throne room with purple-draped marble columns, a golden throne on a dais, mosaic floor depicting Roman victories",
@@ -80,7 +80,7 @@ PROMPT_MAP = {
     "Vat": "Large Roman concrete mixing vats with workers stirring volcanic ash and lime, a partially completed aqueduct rising in the background. There should be no fancy art. The people should standing outside the vats.",
     "Villa": "A luxurious Roman countryside villa with red-tiled roof, surrounded by gardens and a vineyard, a fountain in the courtyard, rolling hills behind",
     "Vomitorium": "A grand Roman vomitorium passageway in an amphitheater, crowds streaming through a massive arched tunnel, sunlight at the far end",
-    "Wall": "A massive Roman defensive wall stretching across a green landscape, guard towers at intervals, misty hills beyond",
+    "Wall": "A massive Roman defensive wall stretching across a green landscape, guard towers at intervals, misty hills beyond. It should be viewed straight on.",
 }
 
 
